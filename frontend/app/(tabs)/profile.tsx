@@ -11,13 +11,17 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { usePrivy } from '@privy-io/expo';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
 import { useAuthStore } from '../../../store/authStore';
+import { useWallet } from '../../../contexts/WalletContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, logout } = useAuthStore();
+  const { logout: privyLogout } = usePrivy();
+  const { address, chainId } = useWallet();
 
   const handleLogout = async () => {
     Alert.alert(
