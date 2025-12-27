@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
+import { PrivyProvider } from '@privy-io/expo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuthStore } from '../store/authStore';
 import { LoadingScreen } from '../components/ui/LoadingScreen';
 import { Colors } from '../constants/theme';
+import { privyConfig } from '../config/privyConfig';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -17,14 +19,6 @@ export default function RootLayout() {
   useEffect(() => {
     async function prepare() {
       try {
-        // Load user data
-        const userData = await AsyncStorage.getItem('@user');
-        if (userData) {
-          const user = JSON.parse(userData);
-          setUser(user);
-          setAuthenticated(true);
-        }
-
         // Check onboarding status
         const onboardingCompleted = await AsyncStorage.getItem('@onboarding_completed');
         if (onboardingCompleted === 'true') {
@@ -54,7 +48,11 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <PrivyProvider
+      appId={privyConfig.appId}
+      clientId={privyConfig.clientId}
+      config={privyConfig.config}
+    >
       <StatusBar style="light" backgroundColor={Colors.background} />
       <Stack
         screenOptions={{
@@ -68,6 +66,6 @@ export default function RootLayout() {
         <Stack.Screen name="auth/login" />
         <Stack.Screen name="(tabs)" />
       </Stack>
-    </>
+    </PrivyProvider>
   );
 }
