@@ -368,6 +368,7 @@ async def get_user_inventory(user_id: str):
 
 # Include the router in the main app
 app.include_router(api_router)
+app.include_router(seed_router)
 
 app.add_middleware(
     CORSMiddleware,
