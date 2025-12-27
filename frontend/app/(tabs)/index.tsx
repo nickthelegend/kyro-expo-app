@@ -26,10 +26,13 @@ const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
   const { user } = useAuthStore();
+  const { address } = useWallet();
+  const { authenticated } = usePrivy();
   const { quests, setQuests } = useQuestStore();
   const [refreshing, setRefreshing] = useState(false);
   const [dailyCheckInDone, setDailyCheckInDone] = useState(false);
   const [streak, setStreak] = useState(0);
+  const [showSpinWheel, setShowSpinWheel] = useState(false);
 
   useEffect(() => {
     loadQuests();
