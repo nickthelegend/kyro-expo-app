@@ -33,13 +33,21 @@ export default function ProfileScreen() {
           text: 'Logout',
           style: 'destructive',
           onPress: async () => {
-            await AsyncStorage.removeItem('@user');
+            await AsyncStorage.clear();
+            await privyLogout();
             logout();
             router.replace('/auth/login');
           },
         },
       ]
     );
+  };
+
+  // Get network name
+  const getNetworkName = (chainId: number | null) => {
+    if (!chainId) return 'Unknown';
+    if (chainId === 5003) return 'Mantle Sepolia';
+    return `Chain ${chainId}`;
   };
 
   const renderSettingItem = (
