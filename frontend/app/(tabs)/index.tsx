@@ -292,6 +292,12 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     marginTop: 4,
   },
+  walletAddress: {
+    ...Typography.caption,
+    color: Colors.primary,
+    marginTop: 4,
+    fontFamily: 'monospace',
+  },
   notificationButton: {
     position: 'relative',
   },
