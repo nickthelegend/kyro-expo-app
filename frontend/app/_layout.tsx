@@ -8,6 +8,7 @@ import { useAuthStore } from '../store/authStore';
 import { LoadingScreen } from '../components/ui/LoadingScreen';
 import { Colors } from '../constants/theme';
 import { privyConfig } from '../config/privyConfig';
+import { WalletProvider } from '../contexts/WalletContext';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -53,19 +54,21 @@ export default function RootLayout() {
       clientId={privyConfig.clientId}
       config={privyConfig.config}
     >
-      <StatusBar style="light" backgroundColor={Colors.background} />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: Colors.background },
-          animation: 'fade',
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="onboarding/index" />
-        <Stack.Screen name="auth/login" />
-        <Stack.Screen name="(tabs)" />
-      </Stack>
+      <WalletProvider>
+        <StatusBar style="light" backgroundColor={Colors.background} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: Colors.background },
+            animation: 'fade',
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="onboarding/index" />
+          <Stack.Screen name="auth/login" />
+          <Stack.Screen name="(tabs)" />
+        </Stack>
+      </WalletProvider>
     </PrivyProvider>
   );
 }
