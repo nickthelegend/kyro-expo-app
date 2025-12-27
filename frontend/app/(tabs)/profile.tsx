@@ -267,6 +267,15 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     fontFamily: 'monospace',
   },
+  networkBadge: {
+    ...Typography.caption,
+    color: Colors.success,
+    marginTop: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 4,
+    backgroundColor: 'rgba(76, 217, 100, 0.2)',
+    borderRadius: BorderRadius.sm,
+  },
   trustCard: {
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.lg,
