@@ -103,31 +103,19 @@ export default function LoginScreen() {
                 <Ionicons name="planet-outline" size={60} color={Colors.textPrimary} />
               </LinearGradient>
               <Text style={styles.appName}>KyraQuest</Text>
-              <Text style={styles.tagline}>Web3 Quests & Airdrops</Text>
+              <Text style={styles.tagline}>Web3 Quests & Airdrops on Mantle</Text>
             </View>
 
-            {/* Email login */}
+            {/* Login prompt */}
             <View style={styles.form}>
-              <Text style={styles.label}>Email Address</Text>
-              <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={20} color={Colors.textMuted} style={styles.inputIcon} />
-                <TextInput
-                  style={styles.input}
-                  placeholder="Enter your email"
-                  placeholderTextColor={Colors.textMuted}
-                  value={email}
-                  onChangeText={setEmail}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                />
-              </View>
+              <Text style={styles.loginPrompt}>Sign in to start earning rewards</Text>
 
               <Button
                 title="Continue with Email"
                 onPress={handleEmailLogin}
                 loading={loading}
                 size="large"
+                icon={<Ionicons name="mail-outline" size={20} color={Colors.textPrimary} />}
               />
 
               {/* Divider */}
@@ -143,6 +131,7 @@ export default function LoginScreen() {
                 onPress={() => handleSocialLogin('google')}
                 variant="outline"
                 size="large"
+                disabled={loading}
                 icon={<Ionicons name="logo-google" size={20} color={Colors.primary} />}
               />
 
@@ -153,17 +142,16 @@ export default function LoginScreen() {
                 onPress={() => handleSocialLogin('twitter')}
                 variant="outline"
                 size="large"
+                disabled={loading}
                 icon={<Ionicons name="logo-twitter" size={20} color={Colors.primary} />}
               />
             </View>
 
-            {/* Guest mode */}
+            {/* Info */}
             <View style={styles.footer}>
-              <Button
-                title="Continue as Guest"
-                onPress={handleGuestMode}
-                variant="ghost"
-              />
+              <Text style={styles.footerText}>
+                By continuing, you agree to our Terms of Service and Privacy Policy
+              </Text>
             </View>
           </LinearGradient>
         </ScrollView>
