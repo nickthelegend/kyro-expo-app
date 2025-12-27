@@ -12,11 +12,15 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { usePrivy } from '@privy-io/expo';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
 import { QuestCard } from '../../../components/quest/QuestCard';
+import { SpinWheelModal } from '../../../components/modals/SpinWheelModal';
 import { useAuthStore } from '../../../store/authStore';
 import { useQuestStore } from '../../../store/questStore';
+import { useWallet } from '../../../contexts/WalletContext';
 import { supabase, Quest } from '../../../services/supabase';
+import api from '../../../services/api';
 
 const { width } = Dimensions.get('window');
 
