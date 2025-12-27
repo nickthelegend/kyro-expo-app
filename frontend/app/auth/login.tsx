@@ -196,32 +196,16 @@ const styles = StyleSheet.create({
   tagline: {
     ...Typography.body,
     color: Colors.textMuted,
+    textAlign: 'center',
   },
   form: {
     gap: Spacing.md,
   },
-  label: {
-    ...Typography.bodySmall,
-    color: Colors.textMuted,
-    marginBottom: -Spacing.xs,
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.surface,
-    borderRadius: BorderRadius.md,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    paddingHorizontal: Spacing.md,
-  },
-  inputIcon: {
-    marginRight: Spacing.sm,
-  },
-  input: {
-    flex: 1,
-    height: 48,
-    color: Colors.textPrimary,
+  loginPrompt: {
     ...Typography.body,
+    color: Colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: Spacing.md,
   },
   divider: {
     flexDirection: 'row',
@@ -245,5 +229,11 @@ const styles = StyleSheet.create({
     marginTop: 'auto',
     marginBottom: Spacing.xl,
     alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+  },
+  footerText: {
+    ...Typography.caption,
+    color: Colors.textMuted,
+    textAlign: 'center',
   },
 });
