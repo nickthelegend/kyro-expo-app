@@ -141,6 +141,11 @@ export default function HomeScreen() {
           <View>
             <Text style={styles.greeting}>Welcome back{user ? `, ${user.email?.split('@')[0]}` : ''}!</Text>
             <Text style={styles.subtitle}>Ready for your next quest?</Text>
+            {address && (
+              <Text style={styles.walletAddress} numberOfLines={1}>
+                {address.slice(0, 6)}...{address.slice(-4)}
+              </Text>
+            )}
           </View>
           <TouchableOpacity style={styles.notificationButton}>
             <Ionicons name="notifications-outline" size={24} color={Colors.textPrimary} />
@@ -249,6 +254,13 @@ export default function HomeScreen() {
           )}
         </View>
       </ScrollView>
+
+      {/* Spin Wheel Modal */}
+      <SpinWheelModal
+        visible={showSpinWheel}
+        onClose={() => setShowSpinWheel(false)}
+        onSpin={handleSpinReward}
+      />
     </SafeAreaView>
   );
 }
