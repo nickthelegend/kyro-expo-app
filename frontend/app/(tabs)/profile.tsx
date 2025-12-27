@@ -97,13 +97,18 @@ export default function ProfileScreen() {
                 {user.email && (
                   <Text style={styles.email}>{user.email}</Text>
                 )}
-                {user.wallet_address && (
+                {address && (
                   <View style={styles.walletContainer}>
                     <Ionicons name="wallet-outline" size={16} color={Colors.textMuted} />
                     <Text style={styles.walletAddress}>
-                      {`${user.wallet_address.substring(0, 6)}...${user.wallet_address.substring(user.wallet_address.length - 4)}`}
+                      {`${address.substring(0, 6)}...${address.substring(address.length - 4)}`}
                     </Text>
                   </View>
+                )}
+                {chainId && (
+                  <Text style={styles.networkBadge}>
+                    {getNetworkName(chainId)}
+                  </Text>
                 )}
               </>
             ) : (
