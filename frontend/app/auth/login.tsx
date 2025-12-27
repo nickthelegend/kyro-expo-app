@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  TextInput,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -13,54 +12,59 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { usePrivy } from '@privy-io/expo';
 import * as WebBrowser from 'expo-web-browser';
-import * as Linking from 'expo-linking';
-import Constants from 'expo-constants';
 import { Colors, Spacing, Typography, BorderRadius } from '../../constants/theme';
 import { Button } from '../../components/ui/Button';
 import { useAuthStore } from '../../store/authStore';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../../services/api';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
   const router = useRouter();
   const { setAuthenticated, setUser } = useAuthStore();
-  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
+  const { login, authenticated, user: privyUser, ready } = usePrivy();
 
-  const privyAppId = Constants.expoConfig?.extra?.privyAppId || process.env.EXPO_PUBLIC_PRIVY_APP_ID;
-  const backendUrl = Constants.expoConfig?.extra?.backendUrl || process.env.EXPO_PUBLIC_BACKEND_URL;
-
-  const handleEmailLogin = async () => {
-    if (!email || !email.includes('@')) {
-      Alert.alert('Invalid Email', 'Please enter a valid email address');
-      return;
+  useEffect(() => {
+    if (authenticated && privyUser && ready) {
+      handlePrivyAuthSuccess();
     }
+  }, [authenticated, privyUser, ready]);
 
+  const handlePrivyAuthSuccess = async () => {
     try {
       setLoading(true);
       
-      // For now, simulate Privy login
-      // In production, this would integrate with Privy SDK
-      const mockUser = {
-        id: `user_${Date.now()}`,
-        privy_id: `privy_${Date.now()}`,
-        email,
-        xp: 0,
-        streak_count: 0,
-        trust_level: 'bronze',
+      // Create or get user from backend
+      const userData = {
+        privy_id: privyUser.id,
+        email: privyUser.email?.address || '',
+        wallet_address: privyUser.wallet?.address || '',
       };
 
-      await AsyncStorage.setItem('@user', JSON.stringify(mockUser));
-      setUser(mockUser);
-      setAuthenticated(true);
+      const response = await api.post('/users', userData);
+      const backendUser = response.data.user;
       
+      setUser(backendUser);
+      setAuthenticated(true);
       router.replace('/(tabs)');
+    } catch (error) {
+      console.error('Error creating user:', error);
+      Alert.alert('Error', 'Failed to create user account');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEmailLogin = async () => {
+    try {
+      setLoading(true);
+      await login();
     } catch (error) {
       console.error('Login error:', error);
       Alert.alert('Login Failed', 'An error occurred during login. Please try again.');
-    } finally {
       setLoading(false);
     }
   };
@@ -68,20 +72,12 @@ export default function LoginScreen() {
   const handleSocialLogin = async (provider: 'google' | 'twitter') => {
     try {
       setLoading(true);
-      
-      // Privy OAuth flow would go here
-      // For MVP, we'll show coming soon
-      Alert.alert('Coming Soon', `${provider} login will be available soon!`);
+      await login();
     } catch (error) {
       console.error('Social login error:', error);
       Alert.alert('Login Failed', 'An error occurred. Please try again.');
-    } finally {
       setLoading(false);
     }
-  };
-
-  const handleGuestMode = () => {
-    router.replace('/(tabs)');
   };
 
   return (
