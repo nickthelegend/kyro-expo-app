@@ -11,9 +11,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
-import { useQuestStore } from '../../../store/questStore';
-import { supabase, Quest } from '../../../services/supabase';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../constants/theme';
+import { useQuestStore } from '../../store/questStore';
+import { supabase, Quest } from '../../services/supabase';
 
 const INITIAL_REGION = {
   latitude: 37.78825,
@@ -36,7 +36,7 @@ export default function MapScreen() {
   const requestLocationPermission = async () => {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      
+
       if (status !== 'granted') {
         Alert.alert(
           'Location Permission',
@@ -48,7 +48,7 @@ export default function MapScreen() {
 
       const currentLocation = await Location.getCurrentPositionAsync({});
       setLocation(currentLocation);
-      
+
       setRegion({
         latitude: currentLocation.coords.latitude,
         longitude: currentLocation.coords.longitude,

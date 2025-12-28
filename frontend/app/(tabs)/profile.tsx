@@ -12,9 +12,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { usePrivy } from '@privy-io/expo';
-import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
-import { useAuthStore } from '../../../store/authStore';
-import { useWallet } from '../../../contexts/WalletContext';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../constants/theme';
+import { useAuthStore } from '../../store/authStore';
+import { useWallet } from '../../contexts/WalletContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function ProfileScreen() {
@@ -136,21 +136,21 @@ export default function ProfileScreen() {
         {/* Settings Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Settings</Text>
-          
+
           {renderSettingItem(
             'location-outline',
             'Location',
             'Manage location permissions',
             () => Alert.alert('Location', 'Go to device settings to manage location permissions')
           )}
-          
+
           {renderSettingItem(
             'notifications-outline',
             'Notifications',
             'Manage push notifications',
             () => Alert.alert('Notifications', 'Notification settings coming soon')
           )}
-          
+
           {renderSettingItem(
             'moon-outline',
             'Theme',
@@ -162,21 +162,21 @@ export default function ProfileScreen() {
         {/* Support Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Support</Text>
-          
+
           {renderSettingItem(
             'help-circle-outline',
             'Help & FAQ',
             'Get help and find answers',
             () => Alert.alert('Help', 'Help center coming soon')
           )}
-          
+
           {renderSettingItem(
             'document-text-outline',
             'Terms of Service',
             'Read our terms and conditions',
             () => Alert.alert('Terms', 'Terms of service coming soon')
           )}
-          
+
           {renderSettingItem(
             'shield-outline',
             'Privacy Policy',

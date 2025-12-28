@@ -13,14 +13,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { usePrivy } from '@privy-io/expo';
-import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
-import { QuestCard } from '../../../components/quest/QuestCard';
-import { SpinWheelModal } from '../../../components/modals/SpinWheelModal';
-import { useAuthStore } from '../../../store/authStore';
-import { useQuestStore } from '../../../store/questStore';
-import { useWallet } from '../../../contexts/WalletContext';
-import { supabase, Quest } from '../../../services/supabase';
-import api from '../../../services/api';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../constants/theme';
+import { QuestCard } from '../../components/quest/QuestCard';
+import { SpinWheelModal } from '../../components/modals/SpinWheelModal';
+import { useAuthStore } from '../../store/authStore';
+import { useQuestStore } from '../../store/questStore';
+import { useWallet } from '../../contexts/WalletContext';
+import { supabase, Quest } from '../../services/supabase';
+import api from '../../services/api';
 
 const { width } = Dimensions.get('window');
 
@@ -56,7 +56,7 @@ export default function HomeScreen() {
 
   const loadUserData = async () => {
     if (!user) return;
-    
+
     try {
       // Load user's streak and check-in status
       const today = new Date().toISOString().split('T')[0];
@@ -114,7 +114,7 @@ export default function HomeScreen() {
 
   const handleSpinReward = async () => {
     if (!user) throw new Error('User not authenticated');
-    
+
     const response = await api.post('/users/spin', { user_id: user.id });
     return response.data.reward;
   };

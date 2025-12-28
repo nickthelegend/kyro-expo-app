@@ -11,9 +11,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../../constants/theme';
-import { useAuthStore } from '../../../store/authStore';
-import { supabase, Reward } from '../../../services/supabase';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../../constants/theme';
+import { useAuthStore } from '../../store/authStore';
+import { supabase, Reward } from '../../services/supabase';
 
 type FilterType = 'all' | 'nft' | 'token' | 'badge';
 

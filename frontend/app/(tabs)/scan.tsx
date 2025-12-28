@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Camera, CameraView } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Colors, Spacing, Typography } from '../../../constants/theme';
+import { Colors, Spacing, Typography } from '../../constants/theme';
 
 export default function ScanScreen() {
   const router = useRouter();
@@ -25,7 +25,7 @@ export default function ScanScreen() {
     try {
       const { status } = await Camera.requestCameraPermissionsAsync();
       setHasPermission(status === 'granted');
-      
+
       if (status !== 'granted') {
         Alert.alert(
           'Camera Permission',
@@ -40,7 +40,7 @@ export default function ScanScreen() {
 
   const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     if (scanned) return;
-    
+
     setScanned(true);
     Alert.alert(
       'QR Code Scanned',
