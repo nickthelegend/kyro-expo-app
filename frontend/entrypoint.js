@@ -1,10 +1,8 @@
-// Polyfills MUST be imported first
-import 'fast-text-encoding';
-import 'react-native-get-random-values';
-import { Buffer } from 'buffer';
-
-// Make Buffer available globally
+// Import required polyfills first
+// IMPORTANT: These polyfills must be installed in this order
+import "react-native-get-random-values";
+import "@ethersproject/shims";
+import { Buffer } from "buffer";
 global.Buffer = Buffer;
-
-// Then import Expo Router
-import 'expo-router/entry';
+// Then import the expo router
+import "expo-router/entry";

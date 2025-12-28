@@ -4,12 +4,6 @@ const path = require('path');
 
 const defaultConfig = getDefaultConfig(__dirname);
 
-// Configure extraNodeModules for Node.js polyfills
-defaultConfig.resolver.extraNodeModules = {
-  ...defaultConfig.resolver.extraNodeModules,
-  ...require('node-libs-react-native'),
-};
-
 // Handle package exports for specific libraries that have incompatibilities
 const resolveRequestWithPackageExports = (context, moduleName, platform) => {
   // Disable package exports for isows (viem dependency) as it's incompatible

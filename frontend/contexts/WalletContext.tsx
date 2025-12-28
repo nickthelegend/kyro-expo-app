@@ -19,7 +19,6 @@ const WalletContext = createContext<WalletContextType | undefined>(undefined);
 
 export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = usePrivy();
-  const authenticated = !!user;
   const { wallets } = useEmbeddedEthereumWallet();
   const [address, setAddress] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
@@ -27,14 +26,13 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [viemWalletClient, setViemWalletClient] = useState<WalletClient | null>(null);
   const [viemPublicClient] = useState<PublicClient>(createPublicViemClient(mantleSepolia.id));
 
-  // Stabilize the wallet reference by only triggering on address change
   const primaryWallet = wallets?.[0];
   const primaryWalletAddress = primaryWallet?.address;
+  const authenticated = !!user;
 
   const refreshWallet = useCallback(async () => {
-    // Prevent running if nothing important changed
     if (!authenticated || !primaryWallet) {
-      if (address !== null) { // Only update state if it needs to change
+      if (address !== null) {
         setAddress(null);
         setChainId(null);
         setViemWalletClient(null);
@@ -48,11 +46,8 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
 
     try {
-      console.log('Refreshing wallet for address:', primaryWallet.address);
       setIsLoading(true);
-
       setAddress(primaryWallet.address);
-      // Default to mantleSepolia if chainId is not available
       setChainId(mantleSepolia.id);
 
       // Create viem wallet client
@@ -63,7 +58,6 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         mantleSepolia.id
       );
       setViemWalletClient(client);
-      console.log('Wallet client created successfully');
     } catch (error) {
       console.error('Error refreshing wallet:', error);
     } finally {
