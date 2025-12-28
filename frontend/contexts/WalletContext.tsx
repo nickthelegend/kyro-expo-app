@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { usePrivy, useWallets } from '@privy-io/expo';
+import { usePrivy, useEmbeddedEthereumWallet } from '@privy-io/expo';
 import { createWalletViemClient, createPublicViemClient } from '../config/viemConfig';
 import { mantleSepolia } from '../config/chains';
 import type { WalletClient, PublicClient } from 'viem';
@@ -18,42 +18,58 @@ interface WalletContextType {
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
 
 export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { authenticated } = usePrivy();
-  const { wallets } = useWallets();
+  const { user } = usePrivy();
+  const authenticated = !!user;
+  const { wallets } = useEmbeddedEthereumWallet();
   const [address, setAddress] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [viemWalletClient, setViemWalletClient] = useState<WalletClient | null>(null);
   const [viemPublicClient] = useState<PublicClient>(createPublicViemClient(mantleSepolia.id));
 
+  // Stabilize the wallet reference by only triggering on address change
+  const primaryWallet = wallets?.[0];
+  const primaryWalletAddress = primaryWallet?.address;
+
   const refreshWallet = useCallback(async () => {
-    if (!authenticated || !wallets || wallets.length === 0) {
-      setAddress(null);
-      setChainId(null);
-      setViemWalletClient(null);
+    // Prevent running if nothing important changed
+    if (!authenticated || !primaryWallet) {
+      if (address !== null) { // Only update state if it needs to change
+        setAddress(null);
+        setChainId(null);
+        setViemWalletClient(null);
+      }
+      return;
+    }
+
+    // Avoid re-running if we already have the client for this address
+    if (address === primaryWallet.address && viemWalletClient) {
       return;
     }
 
     try {
+      console.log('Refreshing wallet for address:', primaryWallet.address);
       setIsLoading(true);
-      const wallet = wallets[0];
-      setAddress(wallet.address);
-      setChainId(wallet.chainId ? parseInt(wallet.chainId, 10) : mantleSepolia.id);
+
+      setAddress(primaryWallet.address);
+      // Default to mantleSepolia if chainId is not available
+      setChainId(mantleSepolia.id);
 
       // Create viem wallet client
-      const provider = await wallet.getEthereumProvider();
+      const provider = await primaryWallet.getProvider();
       const client = await createWalletViemClient(
         provider,
-        wallet.address as `0x${string}`,
-        wallet.chainId ? parseInt(wallet.chainId, 10) : mantleSepolia.id
+        primaryWallet.address as `0x${string}`,
+        mantleSepolia.id
       );
       setViemWalletClient(client);
+      console.log('Wallet client created successfully');
     } catch (error) {
       console.error('Error refreshing wallet:', error);
     } finally {
       setIsLoading(false);
     }
-  }, [authenticated, wallets]);
+  }, [authenticated, primaryWalletAddress, address, viemWalletClient]);
 
   const switchChain = useCallback(async (newChainId: number) => {
     if (!wallets || wallets.length === 0) return;
@@ -61,7 +77,11 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     try {
       setIsLoading(true);
       const wallet = wallets[0];
-      await wallet.switchChain(newChainId);
+      const provider = await wallet.getProvider();
+      await provider.request({
+        method: 'wallet_switchEthereumChain',
+        params: [{ chainId: `0x${newChainId.toString(16)}` }],
+      });
       await refreshWallet();
     } catch (error) {
       console.error('Error switching chain:', error);
